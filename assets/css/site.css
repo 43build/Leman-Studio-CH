@@ -195,6 +195,25 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .mnav__sub ul { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .35rem; }
 .mnav__sub a { text-decoration: none; color: var(--on-dark); }
 .mnav .btn { margin-top: 2rem; width: 100%; }
+.mnav__contact { display: grid; grid-template-columns: 1.3fr 1fr; gap: .75rem; margin-top: 2rem; }
+.mnav__contact .btn { margin-top: 0; padding-inline: .75rem; gap: .5rem; white-space: nowrap; }
+.mnav__contact svg { width: 18px; height: 18px; flex: none; }
+.mnav__contact + .btn { margin-top: .75rem; }
+
+/* Contact direct : numéro dans l'en-tête, appel sur mobile, WhatsApp flottant */
+.nav > a.hdr__tel { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hdr__tel svg { width: 15px; height: 15px; flex: none; }
+.hdr__call { display: none; width: 46px; height: 46px; margin-left: auto; border-radius: 999px; background: var(--or); color: var(--abysse); place-items: center; }
+.hdr__call svg { width: 20px; height: 20px; }
+.wa { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 90; display: inline-flex; align-items: center; gap: .6rem; min-height: 56px; padding: 0 1.25rem; border-radius: 999px; background: #25D366; color: var(--abysse); text-decoration: none; font-weight: 700; font-size: var(--t-s); box-shadow: 0 8px 24px -8px rgba(6, 22, 28, .5); transition: transform .3s var(--ease); }
+.wa:hover { transform: translateY(-2px); }
+.wa svg { width: 26px; height: 26px; flex: none; }
+@media (max-width: 680px) { .wa { width: 56px; padding: 0; justify-content: center; } .wa span { display: none; } }
+@media (max-width: 1060px) { .hdr__call { display: grid; } .hdr__in { gap: .75rem; } }
+/* Place laissée au bouton WhatsApp */
+.ftr .ftr__bottom { padding-bottom: 6rem; }
+@media (min-width: 681px) { .hero .hero__facts { margin-bottom: 4rem; } }
+@media (max-width: 1240px) { .hdr__tel span { display: none; } .nav > a.hdr__tel { padding: .7rem; } }
 @media (max-width: 1060px) {
   .nav { display: none; }
   .burger { display: block; }
@@ -592,7 +611,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .ribbon__track { animation: none; }
 }
 @media print {
-  .hdr, .mnav, .ftr, .cta, .lf__aside { display: none !important; }
+  .hdr, .mnav, .ftr, .cta, .wa, .lf__aside { display: none !important; }
   body { background: #fff; }
 }
 .checks li.nocheck::before { content: none; }
