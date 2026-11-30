@@ -142,9 +142,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .hdr__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .page-light .hdr, .hdr.is-solid { color: var(--ink); background: rgba(230, 236, 234, 0.86); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--line); }
 .hdr.is-hidden { transform: translateY(-100%); }
-.logo { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font-weight: 700; font-stretch: 118%; font-size: 1.1rem; letter-spacing: -0.03em; }
-.logo svg { width: 22px; height: 26px; flex: none; }
-.logo span { white-space: nowrap; }
+.logo { display: inline-flex; flex: none; }
+.logo img { display: block; width: 176px; height: 32px; }
+/* Deux versions : fond sombre par défaut, principale quand l'en-tête est clair */
+.logo__clair, .page-light .hdr .logo__sombre, .hdr.is-solid .logo__sombre { display: none; }
+.page-light .hdr .logo__clair, .hdr.is-solid .logo__clair { display: block; }
+.menu-open .hdr .logo__sombre { display: block; }
+.menu-open .hdr .logo__clair { display: none; }
 .nav { display: flex; align-items: center; gap: .25rem; }
 .nav > a:not(.btn), .nav__drop > button {
   background: none; border: 0; cursor: pointer; text-decoration: none;

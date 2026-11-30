@@ -1,0 +1,29 @@
+{
+  "name": "Léman Studio",
+  "short_name": "Léman",
+  "lang": "fr-CH",
+  "start_url": "/",
+  "display": "browser",
+  "icons": [
+    {
+      "src": "/assets/brand/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/brand/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/brand/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#0D2C36",
+  "background_color": "#E6ECEA"
+}
