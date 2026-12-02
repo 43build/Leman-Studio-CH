@@ -181,6 +181,9 @@ section:not(.cream) .path{background:var(--creme)}
 .prof h3{font-size:23px;margin-top:16px}
 .prof .role{display:block;font-size:14px;font-weight:500;color:var(--bordeaux);margin-top:4px}
 .prof p{font-size:15px;margin-top:8px;line-height:1.5}
+.prof-contact{list-style:none;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.75}
+.prof-contact a{color:var(--bordeaux);text-decoration:none;overflow-wrap:anywhere}
+.prof-contact a:hover{text-decoration:underline}
 .prof-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .prof-row img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:var(--portrait)}
 .person{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}
