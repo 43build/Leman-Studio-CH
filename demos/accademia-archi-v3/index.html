@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>if(/\/demos\/accademia-archi-v3$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accademia d'Archi | École de musique à Genève : violon, alto, violoncelle, contrebasse</title>
+<meta name="description" content="École de musique accréditée par le DIP, spécialisée dans les instruments à cordes : violon, alto, violoncelle et contrebasse. Cours individuels, formation musicale, orchestres et camps musicaux à Genève. Inscriptions ouvertes toute l'année.">
+<meta property="og:title" content="Accademia d'Archi, école de musique à Genève">
+<meta property="og:description" content="Violon, alto, violoncelle et contrebasse depuis 1998. 197 élèves, 20 professeurs, trois orchestres. Inscriptions ouvertes toute l'année.">
+<meta property="og:image" content="https://www.lemanstudio.ch/demos/accademia-archi-v3/photos/concert.jpg">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"EB Garamond";src:url("fonts/eb-garamond-latin.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url("fonts/eb-garamond-italic-latin.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans-latin.woff2") format("woff2");font-weight:400 600;font-display:swap}
+:root{
+  --bordeaux:#8A2A22;
+  --bordeaux-deep:#5E1914;
+  --or:#E2AE5C;
+  --or-pale:#F7EBD3;
+  --creme:#FBF6EE;
+  --white:#FFFFFF;
+  --encre:#2A1E1B;
+  --texte:#54453F;
+  --line:#EADFD0;
+  --serif:"EB Garamond", Garamond, Georgia, serif;
+  --sans:"Instrument Sans", system-ui, sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--white);color:var(--encre);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--encre);line-height:1.1}
+h2{font-size:clamp(34px,3.6vw,48px)}
+h3{font-size:25px;line-height:1.2}
+p{max-width:62ch;color:var(--texte)}
+.lead{font-size:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:500 16px/1 var(--sans);text-decoration:none;padding:15px 24px;border-radius:2px;border:1px solid var(--bordeaux);transition:background .2s,color .2s;cursor:pointer}
+.btn-solid{background:var(--bordeaux);color:var(--white)}
+.btn-solid:hover{background:var(--bordeaux-deep);border-color:var(--bordeaux-deep)}
+.btn-line{background:transparent;color:var(--bordeaux)}
+.btn-line:hover{background:var(--bordeaux);color:var(--white)}
+.btn-light{background:var(--white);color:var(--bordeaux-deep);border-color:var(--white)}
+.btn-light:hover{background:var(--or);border-color:var(--or)}
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.7)}
+.btn-ghost:hover{background:var(--white);color:var(--bordeaux-deep)}
+
+/* Top bar */
+.topbar{background:var(--bordeaux-deep);color:#F1DCD6;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:40px;flex-wrap:wrap}
+.topbar a{text-decoration:none}
+.topbar .contact{display:flex;gap:22px;flex-wrap:wrap}
+.topbar .open{color:var(--or)}
+
+/* Header */
+header.site{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:86px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:46px;height:auto}
+.brand b{display:block;font-family:var(--serif);font-weight:500;font-size:25px;line-height:1}
+.brand small{display:block;font-size:13px;color:var(--texte);margin-top:4px}
+.mainnav{display:flex;align-items:center;gap:28px}
+.mainnav a{text-decoration:none;font-weight:500;font-size:16px}
+.mainnav a:not(.btn):hover{color:var(--bordeaux)}
+.mainnav .btn{padding:12px 18px;font-size:15px}
+.burger{display:none;background:none;border:1px solid var(--line);width:44px;height:44px;border-radius:2px;cursor:pointer}
+.burger span{display:block;width:18px;height:1.5px;background:var(--encre);margin:4px auto}
+.mnav{border-top:1px solid var(--line);padding:6px 16px 16px;background:var(--white)}
+.mnav a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.mnav[hidden]{display:none}
+.mainnav a[aria-current="page"]:not(.btn){color:var(--bordeaux)}
+.mnav a[aria-current="page"]{color:var(--bordeaux)}
+
+/* Hero */
+.hero{position:relative;min-height:640px;display:flex;align-items:flex-end;color:var(--white);background:#3a2420}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,14,11,.86) 0%,rgba(40,14,11,.62) 42%,rgba(40,14,11,.12) 78%),linear-gradient(180deg,rgba(40,14,11,0) 55%,rgba(40,14,11,.6) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:120px;padding-bottom:56px}
+.hero h1{color:var(--white);font-size:clamp(42px,5.2vw,74px);max-width:15ch;letter-spacing:-0.01em}
+.hero .lead{color:#F3E4DF;margin-top:22px;max-width:52ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .who{margin-top:28px;font-size:15px;color:#E9D3CC}
+
+.facts{background:var(--white);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fact{padding:28px 24px 30px 0}
+.fact + .fact{padding-left:24px;border-left:1px solid var(--line)}
+.fact b{display:block;font-family:var(--serif);font-weight:500;font-size:46px;line-height:1;color:var(--bordeaux)}
+.fact span{display:block;margin-top:8px;font-size:15px;color:var(--texte)}
+.accred{background:var(--or-pale);padding:16px 0;font-size:15px}
+.accred .wrap{display:flex;gap:10px 32px;flex-wrap:wrap;justify-content:space-between}
+
+/* Sections */
+section{padding:104px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:end;margin-bottom:52px}
+.cream{background:var(--creme)}
+
+/* Parcours */
+.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.path{background:var(--white);padding:28px 26px;border-top:3px solid var(--or);display:flex;flex-direction:column}
+.path h3{font-size:24px}
+.path p{margin-top:10px;font-size:16px;flex:1}
+.path a{margin-top:18px;color:var(--bordeaux);font-weight:500;font-size:15px}
+
+/* Enseignement */
+.teach-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
+.teach-grid figure img{width:100%}
+.teach-grid figure figcaption{font-size:14px;color:var(--texte);margin-top:10px}
+.instr-list{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.instr-list span{font-family:var(--serif);font-size:22px;padding:6px 16px;border:1px solid var(--line);border-radius:999px}
+.facts-list{list-style:none;margin-top:28px;border-top:1px solid var(--encre)}
+.facts-list li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts-list b{font-weight:600}
+.facts-list span{color:var(--texte);font-size:16px}
+
+/* Orchestres */
+.orch-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.orch{border:1px solid var(--line);padding:28px;display:flex;flex-direction:column}
+.orch .lvl{font-size:14px;font-weight:500;color:var(--bordeaux)}
+.orch img{height:150px;width:auto;margin:18px auto 22px}
+.orch h3{font-size:27px}
+.orch dl{margin-top:16px;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.orch dt{color:var(--texte)}
+.orch dd{font-weight:500}
+.orch p{margin-top:16px;font-size:16px;flex:1}
+.orch-foot{margin-top:32px;padding:22px 26px;background:var(--or-pale);font-size:16px;max-width:none}
+.orch-foot b{font-weight:600;color:var(--encre)}
+
+/* Agenda */
+.agenda-sec{background:var(--bordeaux-deep);color:#F1DCD6}
+.agenda-sec h2{color:var(--white)}
+.agenda-sec p{color:#E3C9C2}
+.agenda-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}
+.where{margin-top:26px;padding:18px 20px;border:1px solid #7E2C25;font-size:16px;color:#F6E6E1;max-width:40ch}
+.dates{list-style:none;background:var(--white);color:var(--encre)}
+.dates li{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line)}
+.dates li:last-child{border-bottom:0}
+.dates .d{font-family:var(--serif);font-size:24px;line-height:1;color:var(--bordeaux)}
+.dates .d small{display:block;font-family:var(--sans);font-size:13px;color:var(--texte);margin-top:4px}
+.dates .t{font-size:16px}
+.dates .t em{font-style:normal;font-size:13px;font-weight:500;color:var(--bordeaux);background:var(--or-pale);padding:3px 8px;margin-left:6px;border-radius:2px}
+.dates .h{font-size:15px;color:var(--texte)}
+.dates .next{background:var(--creme)}
+.more-dates summary{list-style:none;margin-top:20px}
+.more-dates summary::-webkit-details-marker{display:none}
+.more-dates[open] summary{display:none}
+.more-dates .dates{border-top:1px solid var(--line)}
+
+/* Musijeunes */
+.mj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mj article{border-top:1px solid var(--encre);padding-top:22px}
+.mj .meta{font-size:14px;font-weight:500;color:var(--bordeaux)}
+.mj h3{margin-top:6px}
+.mj p{margin-top:10px;font-size:16px}
+.mj .price{margin-top:14px;font-weight:600;color:var(--encre)}
+.mj-note{margin-top:36px;font-size:16px}
+.mj-note a{color:var(--bordeaux);font-weight:500}
+
+/* Ecolages */
+.eco-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}
+.included{list-style:none;margin-top:24px}
+.included li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative;color:var(--encre)}
+.included li::before{content:"";position:absolute;left:4px;top:21px;width:12px;height:6px;border-left:2px solid var(--bordeaux);border-bottom:2px solid var(--bordeaux);transform:rotate(-45deg)}
+.tarifs{background:var(--white);padding:32px}
+.tarifs h3{font-size:24px}
+.tarifs table{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
+.tarifs th{text-align:left;font-size:13px;font-weight:600;color:var(--texte);padding:8px 0;border-bottom:1px solid var(--encre)}
+.tarifs th.r,.tarifs td.r{text-align:right}
+.tarifs td{padding:12px 0;border-bottom:1px solid var(--line)}
+.tarifs .small{margin-top:16px;font-size:14px}
+.bourse{margin-top:20px;padding:18px 20px;border-left:3px solid var(--or);background:var(--creme);font-size:16px}
+.bourse a{color:var(--bordeaux);font-weight:500}
+
+/* DIP */
+.dip{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center}
+.schools{list-style:none;border-top:1px solid var(--encre)}
+.schools li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.schools span{color:var(--texte);font-size:15px}
+.partners{margin-top:22px;font-size:15px}
+.schools-cap{font-size:15px;margin-bottom:14px}
+
+/* Lieux */
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.places div{border-top:1px solid var(--encre);padding-top:16px}
+.places h3{font-size:22px}
+.places p{font-size:15px;margin-top:8px}
+
+/* Inscription */
+.inscr-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px}
+.steps{list-style:none;margin-top:32px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:var(--serif);font-size:30px;line-height:1;color:var(--bordeaux)}
+.steps b{display:block;font-weight:600}
+.steps span{color:var(--texte);font-size:16px}
+form{background:var(--creme);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px var(--sans);color:var(--encre);padding:13px 14px;border:1px solid var(--line);border-radius:2px;background:var(--white)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bordeaux)}
+.consent{display:flex;gap:10px;font-size:14px;color:var(--texte);line-height:1.45}
+.consent input{width:auto;margin-top:3px}
+.consent a{color:var(--bordeaux)}
+.secure{font-size:14px;color:var(--texte)}
+.sent{grid-column:1/-1;color:var(--encre);font-size:15px;padding:14px 16px;background:var(--white);border-left:3px solid var(--bordeaux)}
+.sent a{color:var(--bordeaux)}
+
+/* Soutiens */
+.support{padding:52px 0;border-top:1px solid var(--line)}
+.support .wrap{display:flex;gap:16px 48px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.support p{font-size:15px}
+.support strong{color:var(--encre);font-weight:500}
+
+/* Footer */
+footer{background:var(--encre);color:#C9BCB6;padding:64px 0 36px;font-size:15px}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.foot b.name{color:var(--white);font-family:var(--serif);font-weight:500;font-size:24px;display:block}
+.foot address{font-style:normal;margin-top:14px;line-height:1.7}
+.foot h4{color:var(--white);font-weight:500;font-size:15px;margin-bottom:12px}
+.foot a{text-decoration:none;display:block;padding:3px 0}
+.foot a:hover{color:var(--white)}
+.legal a{display:inline;padding:0}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:52px;padding-top:22px;border-top:1px solid #45352F;font-size:14px}
+
+.callbar{display:none}
+
+@media (max-width:1180px){
+  .mainnav a:not(.btn){display:none}
+  .burger{display:block}
+}
+@media (max-width:1040px){
+  .sec-head,.teach-grid,.agenda-grid,.eco-grid,.dip,.inscr-grid{grid-template-columns:1fr;gap:32px}
+  .paths{grid-template-columns:1fr 1fr}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){padding-left:0;border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .orch-list,.mj{grid-template-columns:1fr}
+  .places{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .topbar .open{display:none}
+  .topbar .contact{gap:14px;font-size:13px}
+  header.site .wrap{height:70px}
+  .brand img{width:38px}
+  .brand b{font-size:21px}
+  .mainnav .btn{display:none}
+  .hero{min-height:560px}
+  .hero::after{background:linear-gradient(180deg,rgba(40,14,11,.72) 0%,rgba(40,14,11,.66) 60%,rgba(40,14,11,.88) 100%)}
+  .hero .wrap{padding-top:90px;padding-bottom:36px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .fact{padding:20px 12px 22px 0}
+  .fact + .fact{padding-left:12px}
+  .fact:nth-child(3){padding-left:0}
+  .fact b{font-size:38px}
+  section{padding:72px 0}
+  .paths,.places{grid-template-columns:1fr}
+  .facts-list li{grid-template-columns:1fr;gap:4px}
+  .dates li{grid-template-columns:1fr auto;padding:14px 16px}
+  .dates .t{grid-column:1/-1;grid-row:2}
+  .tarifs{padding:22px}
+  form{grid-template-columns:1fr;padding:24px}
+  .foot{grid-template-columns:1fr}
+  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:8px}
+  .callbar a{flex:1}
+  footer{padding-bottom:100px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="contact">
+      <a href="tel:+41227512676">022 751 26 76</a>
+      <a href="mailto:info@accademia-archi.ch">info@accademia-archi.ch</a>
+    </div>
+    <span class="open">Inscriptions ouvertes toute l'année</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Accademia d'Archi, accueil">
+      <img src="photos/embleme.png" alt="" width="46" height="50">
+      <span><b>Accademia d'Archi</b><small>École de musique à Genève</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigation principale">
+      <a href="ecole.html">L'école</a>
+      <a href="enseignement.html">Enseignement</a>
+      <a href="orchestres.html">Orchestres</a>
+      <a href="professeurs.html">Professeurs</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="musijeunes.html">Musijeunes</a>
+      <a href="ecolages.html">Écolages</a>
+      <a class="btn btn-solid" href="#inscription">S'inscrire</a>
+      <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="Menu mobile">
+    <a href="index.html" aria-current="page">Accueil</a>
+    <a href="ecole.html">L'école</a>
+    <a href="enseignement.html">Enseignement</a>
+    <a href="orchestres.html">Orchestres</a>
+    <a href="professeurs.html">Professeurs</a>
+    <a href="agenda.html">Concerts et auditions</a>
+    <a href="musijeunes.html">Musijeunes : camps et week-ends</a>
+    <a href="ecolages.html">Écolages et bourses</a>
+    <a href="equipe.html">Équipe et comité</a>
+    <a href="inscription.html">Inscription 2026/2027</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="h1" style="padding:0">
+  <img class="bg" src="photos/concert.jpg" width="1588" height="794" fetchpriority="high" alt="Les orchestres de l'Accademia d'Archi en concert dans une église, devant un public nombreux">
+  <div class="wrap">
+    <h1 id="h1">L'école de musique des instruments à cordes, à Genève.</h1>
+    <p class="lead">Violon, alto, violoncelle et contrebasse. Cours individuels, formation musicale, trois orchestres, musique de chambre et camps musicaux, depuis 1998.</p>
+    <div class="ctas">
+      <a class="btn btn-light" href="#inscription">S'inscrire pour 2026/2027</a>
+      <a class="btn btn-ghost" href="#agenda">Voir les prochaines auditions</a>
+    </div>
+    <p class="who">Pour les mélomanes, élèves, parents, musiciens et instrumentistes de tous âges.</p>
+  </div>
+</section>
+
+<div class="facts" id="ecole">
+  <div class="wrap">
+    <div class="fact"><b>197</b><span>élèves</span></div>
+    <div class="fact"><b>20</b><span>professeurs</span></div>
+    <div class="fact"><b>12</b><span>lieux d'enseignement</span></div>
+    <div class="fact"><b>28</b><span>années d'enseignement</span></div>
+  </div>
+</div>
+<div class="accred">
+  <div class="wrap">
+    <span>Accréditée par le Département de l'instruction publique depuis juin 2010</span>
+    <span>Membre de la Confédération des écoles genevoises de musique</span>
+  </div>
+</div>
+
+<section class="cream" aria-labelledby="h-paths">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-paths">Une école pour chaque musicien.</h2>
+      <p class="lead">Que vous découvriez un instrument, que vous le pratiquiez depuis des années ou que vous visiez une carrière, l'Accademia vous accompagne.</p>
+    </div>
+    <div class="paths">
+      <div class="path">
+        <h3>Commencer un instrument</h3>
+        <p>Aucun test d'entrée, aucun âge minimum, et des instruments de toutes les grandeurs. Les professeurs conseillent sur le choix de l'instrument et proposent une ou deux leçons d'essai.</p>
+        <a href="enseignement.html">L'enseignement</a>
+      </div>
+      <div class="path">
+        <h3>Jouer ensemble</h3>
+        <p>Trois orchestres, la musique de chambre et des cours de groupe chaque trimestre, compris dans l'écolage.</p>
+        <a href="orchestres.html">Les orchestres</a>
+      </div>
+      <div class="path">
+        <h3>Viser plus haut</h3>
+        <p>Le cursus intensif Archi Dobble prépare les élèves motivés à l'examen d'entrée du precollege de la HEM de Genève.</p>
+        <a href="enseignement.html#cursus-intensif">Le cursus intensif</a>
+      </div>
+      <div class="path">
+        <h3>Adultes bienvenus</h3>
+        <p>Des tarifs dédiés dès 25 ans, et des week-ends musicaux ouverts aux instrumentistes adultes.</p>
+        <a href="ecolages.html">Les écolages</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="enseignement" aria-labelledby="h-ens">
+  <div class="wrap teach-grid">
+    <div>
+      <h2 id="h-ens">Un enseignement à la mesure de chaque élève.</h2>
+      <p class="lead" style="margin-top:22px">L'Accademia d'Archi se consacre aux instruments à cordes frottées par un archet, complétés par la formation musicale.</p>
+      <div class="instr-list" aria-label="Instruments enseignés"><span>Violon</span><span>Alto</span><span>Violoncelle</span><span>Contrebasse</span></div>
+      <ul class="facts-list">
+        <li><b>Cours individuel</b><span>Une fois par semaine, de 30 à 60 minutes selon le niveau de l'élève.</span></li>
+        <li><b>Cours de groupe</b><span>Une fois par trimestre, pour découvrir des œuvres à plusieurs.</span></li>
+        <li><b>Auditions</b><span>Plusieurs fois par an, pour fixer des objectifs et prendre de l'assurance sur scène.</span></li>
+        <li><b>Formation musicale</b><span>Initiation musicale dès 4 ans et solfège, en petits groupes, le mardi.</span></li>
+        <li><b>Contrebasse</b><span>Accessible dès l'âge de 6 ans.</span></li>
+        <li><b>Cursus intensif</b><span>Deux cours d'instrument par semaine, solfège, musique de chambre et orchestre, jusqu'à l'examen du precollege de la HEM.</span></li>
+        <li><b>Masterclasses</b><span>Avec de grands interprètes, dont Franco Petracchi, maître de la contrebasse.</span></li>
+      </ul>
+    </div>
+    <figure>
+      <img src="photos/eleves.jpg" alt="Élèves de l'Accademia d'Archi avec leurs violons, alto, violoncelle et contrebasse" width="577" height="791">
+      <figcaption>Violon, alto, violoncelle, contrebasse : la taille de l'élève ne joue aucun rôle, on trouve des instruments de toutes les grandeurs.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="orchestres" class="cream" aria-labelledby="h-orch">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-orch">Trois orchestres, du premier concert aux grandes œuvres.</h2>
+      <p class="lead">Apprendre un instrument à cordes n'a de sens que s'il permet de partager le plaisir de faire de la musique avec d'autres.</p>
+    </div>
+    <div class="orch-list">
+      <article class="orch" style="background:var(--white)">
+        <span class="lvl">Premier orchestre</span>
+        <img src="photos/giocosino.png" alt="Logo de l'orchestre Giocosino">
+        <h3>Giocosino</h3>
+        <dl><dt>Niveau</dt><dd>Dès 1 an de violon</dd><dt>Direction</dt><dd>Guillaume Chambaud</dd></dl>
+        <p>Pour découvrir le plaisir de jouer en orchestre dès la première année d'instrument.</p>
+      </article>
+      <article class="orch" style="background:var(--white)">
+        <span class="lvl">Orchestre des jeunes</span>
+        <img src="photos/giocoso.png" alt="Logo de l'orchestre Giocoso">
+        <h3>Giocoso</h3>
+        <dl><dt>Niveau</dt><dd>4 à 5 ans de pratique</dd><dt>Direction</dt><dd>Raffaello Diambrini Palazzi</dd></dl>
+        <p>Un vaste répertoire de toutes les époques, joué de la Fête de la Musique au Festival international des jeunes à Shanghai.</p>
+      </article>
+      <article class="orch" style="background:var(--white)">
+        <span class="lvl">Ensemble avancé</span>
+        <img src="photos/camerata.png" alt="Logo de la Camerata d'Archi">
+        <h3>Camerata d'Archi</h3>
+        <dl><dt>Niveau</dt><dd>Professeurs et élèves avancés</dd><dt>Direction</dt><dd>Stéphane Boichut</dd></dl>
+        <p>Professeurs et élèves les plus avancés réunis pour interpréter les œuvres les plus exigeantes du répertoire.</p>
+      </article>
+    </div>
+    <p class="orch-foot"><b>Ouverts à tout jeune instrumentiste à cordes.</b> Giocoso et Giocosino accueillent aussi les musiciens qui ne suivent pas leurs cours à l'Accademia : ils y sont invités gracieusement. Pour les élèves de l'Accademia, l'orchestre est compris dans l'écolage.</p>
+  </div>
+</section>
+
+<section class="agenda-sec" id="agenda" aria-labelledby="h-ag">
+  <div class="wrap agenda-grid">
+    <div>
+      <h2 id="h-ag">Concerts et auditions 2026/2027</h2>
+      <p class="lead" style="margin-top:22px">Douze auditions d'octobre 2026 à juin 2027, dont deux consacrées au cursus intensif Archi Dobble. Venez écouter les élèves sur scène.</p>
+      <p class="where">Toutes les auditions ont lieu au Centre paroissial protestant, 77 rue de Genève, 1225 Chêne-Bourg, à 19h30.</p>
+    </div>
+    <div>
+      <ul class="dates">
+        <li class="next"><span class="d">13 nov.<small>Vendredi</small></span><span class="t">Audition des élèves <em>Prochaine</em></span><span class="h">19h30</span></li>
+        <li><span class="d">16 déc.<small>Mercredi</small></span><span class="t">Audition des élèves</span><span class="h">19h30</span></li>
+        <li><span class="d">22 janv.<small>Vendredi</small></span><span class="t">Audition des élèves</span><span class="h">19h30</span></li>
+        <li><span class="d">10 févr.<small>Mercredi</small></span><span class="t">Audition des élèves</span><span class="h">19h30</span></li>
+        <li><span class="d">10 mars<small>Mercredi</small></span><span class="t">Audition des élèves</span><span class="h">19h30</span></li>
+        <li><span class="d">19 mars<small>Vendredi</small></span><span class="t">Cursus intensif Archi Dobble</span><span class="h">19h30</span></li>
+      </ul>
+      <details class="more-dates">
+        <summary class="btn btn-ghost">Voir les dates jusqu'en juin</summary>
+        <ul class="dates">
+          <li><span class="d">24 mars<small>Mercredi</small></span><span class="t">Cursus intensif Archi Dobble</span><span class="h">19h30</span></li>
+          <li><span class="d">23 avr.<small>Vendredi</small></span><span class="t">Audition des élèves</span><span class="h">19h30</span></li>
+          <li><span class="d">19 mai<small>Mercredi</small></span><span class="t">Audition des élèves</span><span class="h">19h30</span></li>
+          <li><span class="d">28 mai<small>Vendredi</small></span><span class="t">Audition des élèves</span><span class="h">19h30</span></li>
+          <li><span class="d">11 juin<small>Vendredi</small></span><span class="t">Audition des élèves</span><span class="h">19h30</span></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="musijeunes" aria-labelledby="h-mj">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-mj">Musijeunes : la musique en groupe, toute l'année.</h2>
+      <p class="lead">Créée en 1992, l'organisation Musijeunes réunit des instrumentistes venus de toute l'Europe et même d'autres continents, pour découvrir ensemble le répertoire de toutes les époques.</p>
+    </div>
+    <div class="mj">
+      <article>
+        <span class="meta">Du samedi au dimanche</span>
+        <h3>Week-ends musicaux</h3>
+        <p>Musique d'ensemble avec les professeurs, jeux et moments de détente, puis un concert-audition pour finir. Les instrumentistes adultes sont aussi les bienvenus.</p>
+        <p class="price">CHF 130.– le week-end</p>
+      </article>
+      <article>
+        <span class="meta">En août, dès 5 ans</span>
+        <h3>Centres aérés musicaux</h3>
+        <p>Une semaine d'éveil musical et d'initiation, instrumentistes ou non, autour d'un thème développé toute la semaine, à la Maison de la Bessonnette à Chêne-Bougeries.</p>
+        <p class="price">CHF 321.– la semaine</p>
+      </article>
+      <article>
+        <span class="meta">Août 2027, Château-d'Oex</span>
+        <h3>Camps musicaux d'été</h3>
+        <p>Deux camps d'une semaine de musique de chambre au Vieux Chalet, dès 7 ans : du 8 au 14 ou du 15 au 21 août 2027. Quatre professeurs chevronnés par camp.</p>
+        <p class="price">Dès CHF 639.– la semaine</p>
+      </article>
+    </div>
+    <p class="mj-note">Renseignements et inscriptions : <a href="mailto:info@musijeunes.ch">info@musijeunes.ch</a> ou 022 751 26 76.</p>
+  </div>
+</section>
+
+<section class="cream" id="ecolages" aria-labelledby="h-eco">
+  <div class="wrap eco-grid">
+    <div>
+      <h2 id="h-eco">Un écolage qui comprend bien plus que le cours.</h2>
+      <p class="lead" style="margin-top:22px">En plus des cours d'instrument, l'écolage donne droit à :</p>
+      <ul class="included">
+        <li>La formation musicale de base, initiation et solfège</li>
+        <li>Les cours de musique de chambre</li>
+        <li>Les orchestres Giocosino, Giocoso et Camerata d'Archi</li>
+        <li>Le cursus intensif Archi Dobble</li>
+        <li>5 % de réduction chez notre luthier partenaire</li>
+      </ul>
+    </div>
+    <div class="tarifs">
+      <h3>Tarifs annuels</h3>
+      <table>
+        <thead><tr><th>Durée du cours</th><th class="r">Jusqu'à 25 ans</th><th class="r">Dès 25 ans</th></tr></thead>
+        <tbody>
+          <tr><td>30 minutes</td><td class="r">CHF 1'455.–</td><td class="r">CHF 1'540.–</td></tr>
+          <tr><td>40 minutes</td><td class="r">CHF 1'915.–</td><td class="r">CHF 2'055.–</td></tr>
+          <tr><td>50 minutes</td><td class="r">CHF 2'370.–</td><td class="r">CHF 2'570.–</td></tr>
+          <tr><td>60 minutes</td><td class="r">CHF 2'855.–</td><td class="r">CHF 3'080.–</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Payable en une, trois ou dix fois. Tarifs des résidents du canton de Genève, conditions spécifiques pour les non-résidents. 5 % de réduction par enfant dès deux enfants de la même famille.</p>
+      <p class="bourse">Les familles au revenu modeste peuvent obtenir une bourse d'écolage, selon le règlement cantonal C 1 20 08. <a href="https://www.ge.ch/document/demande-reduction-ecolages-cours-musique-rythmique-danse-theatre">Demande de réduction sur ge.ch</a></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-dip">
+  <div class="wrap dip">
+    <div>
+      <h2 id="h-dip">L'orchestre entre aussi à l'école.</h2>
+      <p class="lead" style="margin-top:22px">Depuis 2012, dans le cadre d'une convention avec le DIP, les professeurs de l'Accademia enseignent les instruments à cordes à des classes entières d'écoles primaires genevoises.</p>
+      <p style="margin-top:16px">Les élèves gardent leur instrument pendant deux ans. Une initiative de démocratisation culturelle, qui permet à des enfants de tous milieux d'accéder à la musique par la pratique en groupe.</p>
+      <p class="partners">Avec le soutien de CARIGEST, la Fondation Wilsdorf, la Loterie Romande, la SUISA, SIG et la Fondation Philanthropique Famille Sandoz.</p>
+    </div>
+    <div>
+    <p class="schools-cap">Cette année, chaque classe part en week-end de travail aux Pérouses, qui se termine par un concert pour les parents à 14h30.</p>
+    <ul class="schools">
+      <li>École des Charmilles <span>26 et 27 février 2027</span></li>
+      <li>École de Sécheron <span>5 et 6 mars 2027</span></li>
+      <li>École Adrien-Jeandin <span>12 et 13 mars 2027</span></li>
+      <li>École du Bois-des-Arts <span>19 et 20 mars 2027</span></li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cream" aria-labelledby="h-lieux" style="padding:88px 0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-lieux">Des cours près de chez vous.</h2>
+      <p class="lead">Selon l'instrument et le professeur, les cours ont lieu dans les Trois-Chêne et ailleurs dans le canton.</p>
+    </div>
+    <div class="places">
+      <div><h3>Chêne-Bougeries</h3><p>Foyer paroissial, écoles de Chêne-Bougeries, de la Montagne, de Conches et de Grange-Canal</p></div>
+      <div><h3>Genève</h3><p>Écoles de Peschier et Carl-Vogt</p></div>
+      <div><h3>Veyrier</h3><p>École du Bois-Gourmand</p></div>
+      <div><h3>Onex</h3><p>Maison de la musique</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="inscription" aria-labelledby="h-ins">
+  <div class="wrap inscr-grid">
+    <div>
+      <h2 id="h-ins">Toutes et tous à vos archets !</h2>
+      <p class="lead" style="margin-top:22px">Les inscriptions sont ouvertes toute l'année. Il est admis que l'apprentissage d'un instrument doit débuter dès le plus jeune âge, mais il n'est jamais trop tard pour commencer.</p>
+      <ol class="steps">
+        <li><div><b>Remplissez le formulaire</b><span>Quelques informations sur l'élève, l'instrument et le niveau.</span></div></li>
+        <li><div><b>Nous vous recontactons</b><span>Pour choisir le professeur, le lieu et la durée de cours, et organiser une leçon d'essai si besoin.</span></div></li>
+        <li><div><b>Les cours commencent</b><span>Avec l'accès à la formation musicale, aux orchestres et aux auditions.</span></div></li>
+      </ol>
+    </div>
+    <form id="iform" novalidate data-to="info@accademia-archi.ch" data-subject="Inscription 2026/2027">
+      <div><label for="f-prenom">Prénom de l'élève</label><input id="f-prenom"></div>
+      <div><label for="f-nom">Nom de l'élève</label><input id="f-nom" required></div>
+      <div><label for="f-naiss">Date de naissance</label><input id="f-naiss" placeholder="jj.mm.aaaa"></div>
+      <div><label for="f-instr">Instrument</label>
+        <select id="f-instr"><option>Violon</option><option>Alto</option><option>Violoncelle</option><option>Contrebasse</option><option>Formation musicale uniquement</option><option>Je ne sais pas encore</option></select>
+      </div>
+      <div><label for="f-mail">E-mail</label><input id="f-mail" type="email" autocomplete="email"></div>
+      <div><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel"></div>
+      <div class="full"><label for="f-niv">Niveau</label>
+        <select id="f-niv"><option>Débutant</option><option>Déjà pratiquant</option><option>Orchestre uniquement</option><option>Cursus intensif</option></select>
+      </div>
+      <div class="full"><label for="f-msg">Message (facultatif)</label><textarea id="f-msg"></textarea></div>
+      <label class="consent full"><input type="checkbox" id="f-ok"> <span>J'ai pris connaissance de la <a href="http://www.accademia-archi.ch/project/inscription/">Charte et du Règlement</a> de l'école.</span></label>
+      <button class="btn btn-solid" type="submit">Préparer l'inscription</button>
+      <p class="secure full">Votre messagerie s'ouvre avec l'inscription prête, adressée à info@accademia-archi.ch. Il ne reste qu'à l'envoyer.</p>
+      <p class="sent" role="status" hidden>Votre messagerie devrait s'être ouverte. Sinon, écrivez à <a href="mailto:info@accademia-archi.ch">info@accademia-archi.ch</a> ou appelez le <a href="tel:+41227512676">022 751 26 76</a>.</p>
+    </form>
+  </div>
+</section>
+
+<div class="support">
+  <div class="wrap">
+    <p>Avec le soutien de la <strong>République et canton de Genève</strong> et de la <strong>commune de Chêne-Bougeries</strong>.</p>
+    <p>Membre de la <strong>CEGM</strong>, label <strong>ArtistiQua</strong></p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <b class="name">Accademia d'Archi</b>
+        <span>École de musique à Genève</span>
+        <address>Route de Chêne 153, case postale 207<br>1224 Chêne-Bougeries<br><a href="tel:+41227512676">022 751 26 76</a><a href="mailto:info@accademia-archi.ch">info@accademia-archi.ch</a>Secrétariat du lundi au vendredi, 8h à 16h</address>
+      </div>
+      <div>
+        <h4>Enseignement</h4>
+        <a href="enseignement.html#cordes">Cordes</a>
+        <a href="orchestres.html">Orchestres</a>
+        <a href="enseignement.html#formation-musicale">Formation musicale</a>
+        <a href="enseignement.html#cursus-intensif">Cursus intensif et masterclasses</a>
+        <a href="professeurs.html">Professeurs</a>
+      </div>
+      <div>
+        <h4>Infos pratiques</h4>
+        <a href="inscription.html">Inscription 2026/2027</a>
+        <a href="ecolages.html">Écolages et bourses</a>
+        <a href="agenda.html">Concerts et auditions</a>
+      </div>
+      <div>
+        <h4>L'école</h4>
+        <a href="ecole.html">Présentation</a>
+        <a href="equipe.html">Équipe et comité</a>
+        <a href="musijeunes.html">Musijeunes</a>
+        <a href="mailto:info@accademia-archi.ch">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span><a href="http://www.accademia-archi.ch/wp-content/uploads/2025/09/Protection-des-donnees.pdf">Protection des données</a> &nbsp;&nbsp; <a href="http://www.accademia-archi.ch/project/inscription/">Charte de l'Accademia d'Archi</a></span>
+      <span>Maquette proposée par Léman Studio</span>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-solid" href="#inscription">S'inscrire</a>
+  <a class="btn btn-line" style="background:var(--white)" href="tel:+41227512676">Appeler</a>
+</div>
+
+<script>
+(function(){
+  var burger=document.querySelector('.burger'),mnav=document.getElementById('mnav');
+  burger.addEventListener('click',function(){var o=mnav.hidden;mnav.hidden=!o;burger.setAttribute('aria-expanded',String(o));});
+  mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mnav.hidden=true;burger.setAttribute('aria-expanded','false');});});
+  document.getElementById('iform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=this,nom=document.getElementById('f-nom'),ok=document.getElementById('f-ok');
+    nom.style.borderColor=nom.value.trim()?'':'#B3261E';
+    ok.parentNode.style.color=ok.checked?'':'#B3261E';
+    if(!nom.value.trim()){nom.focus();return;}
+    if(!ok.checked){ok.focus();return;}
+    var lines=[];
+    f.querySelectorAll('input:not([type=checkbox]),select,textarea').forEach(function(el){
+      if(el.value.trim())lines.push(f.querySelector('label[for="'+el.id+'"]').textContent.trim()+' : '+el.value.trim());
+    });
+    lines.push('Charte et règlement lus : oui');
+    location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(f.dataset.subject)+'&body='+encodeURIComponent(lines.join('\n'));
+    f.querySelector('.sent').hidden=false;
+  });
+})();
+</script>
+</body>
+</html>
