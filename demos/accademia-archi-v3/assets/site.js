@@ -1,4 +1,4 @@
-/* Accademia d'Archi, site v2. Script commun : menu mobile, agenda, formulaires, galerie. */
+/* Accademia d'Archi, site v3. Script commun : menu mobile, agenda, formulaires, galerie. */
 (function () {
   'use strict';
 
@@ -75,7 +75,7 @@
       var err = f.querySelector('.msg-err'), sent = f.querySelector('.msg-ok'), fail = f.querySelector('.msg-fail');
       if (!ok) { if (err) err.hidden = false; first.focus(); return; }
       if (err) err.hidden = true;
-      var lines = [];
+      var lines = [], fields = [], replyTo = '';
       f.querySelectorAll('[data-label]').forEach(function (el) {
         var v = '';
         if (el.tagName === 'FIELDSET') {
@@ -85,20 +85,32 @@
         } else if (el.type === 'checkbox') { v = el.checked ? 'oui' : ''; }
         else if (el.type === 'date') { v = frDate(el.value); }
         else { v = (el.value || '').trim(); }
-        if (v) lines.push(el.getAttribute('data-label') + ' : ' + v);
+        if (el.type === 'email' && v) replyTo = v;
+        if (v) { lines.push(el.getAttribute('data-label') + ' : ' + v); fields.push({ label: el.getAttribute('data-label'), value: v }); }
       });
       var subject = f.getAttribute('data-subject'), body = lines.join('\n');
+      var mailto = 'mailto:' + f.getAttribute('data-to') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var byMail = f.querySelector('.msg-mail') || sent;
+      function hideAll() { [sent, fail, f.querySelector('.msg-mail')].forEach(function (m) { if (m) m.hidden = true; }); }
+      function openMail() { hideAll(); location.href = mailto; if (byMail) byMail.hidden = false; }
       var endpoint = f.getAttribute('data-endpoint');
-      if (endpoint) {
-        var btn = f.querySelector('[type=submit]'); btn.disabled = true;
-        fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ subject: subject, message: body }) })
-          .then(function (r) { if (!r.ok) throw new Error('envoi'); if (sent) { sent.hidden = false; } if (fail) fail.hidden = true; f.reset(); })
-          .catch(function () { if (fail) fail.hidden = false; })
-          .then(function () { btn.disabled = false; });
-        return;
-      }
-      location.href = 'mailto:' + f.getAttribute('data-to') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      if (sent) sent.hidden = false;
+      if (!endpoint) { openMail(); return; }
+      /* Envoi par le service du site. S'il n'est pas encore configuré (réponse 503),
+         on revient à la messagerie de la personne pour ne perdre aucune demande. */
+      var hp = f.querySelector('[name=website]');
+      var btn = f.querySelector('[type=submit]'); btn.disabled = true; hideAll();
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ subject: subject, fields: fields, replyTo: replyTo, website: hp ? hp.value : '' }) })
+        .then(function (r) {
+          if ([404, 405, 501, 503].indexOf(r.status) !== -1) { openMail(); return; }
+          if (!r.ok) throw new Error('envoi');
+          if (sent) sent.hidden = false;
+          f.reset();
+        })
+        .catch(function () {
+          if (fail) { fail.hidden = false; var a = fail.querySelector('[data-mailto]'); if (a) a.href = mailto; }
+        })
+        .then(function () { btn.disabled = false; });
     });
   });
 
