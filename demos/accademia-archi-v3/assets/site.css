@@ -475,3 +475,10 @@ section:not(.cream) .dl-cta{background:var(--creme)}
   .dl-cta .btn{width:100%}
   .orch-title img.logo{height:52px}
 }
+.aside .docs{margin-top:16px}
+
+.sup-group{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}
+.sup-group p{max-width:36ch}
+.logos{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.logos img{height:64px;width:auto}
+.logos img.tall{height:84px}

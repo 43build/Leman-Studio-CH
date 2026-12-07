@@ -287,7 +287,13 @@ footer{background:var(--encre);color:#C9BCB6;padding:64px 0 36px;font-size:15px}
 .todo{display:inline-block;margin-top:8px;padding:4px 10px;border:1px dashed #B8862F;background:var(--or-pale);color:#6B4A12;font-size:13px;font-weight:600;line-height:1.4;border-radius:2px}
 @media (max-width:1040px){.soutien .wrap{grid-template-columns:1fr}}
 @media (max-width:640px){.soutien{padding:44px 0}.soutien-logos{gap:12px}.soutien-logos .box{height:120px;padding:14px}}
+.sup-group{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}
+.sup-group p{max-width:36ch}
+.logos{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.logos img{height:64px;width:auto}
+.logos img.tall{height:84px}
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -328,7 +334,10 @@ footer{background:var(--encre);color:#C9BCB6;padding:64px 0 36px;font-size:15px}
     <a href="agenda.html">Concerts et auditions</a>
     <a href="musijeunes.html">Musijeunes : camps et week-ends</a>
     <a href="ecolages.html">Écolages et bourses</a>
+    <a href="lieux.html">Lieux de cours</a>
     <a href="equipe.html">Équipe et comité</a>
+    <a href="photos.html">Photos</a>
+    <a href="contact.html">Contact</a>
     <a href="inscription.html">Inscription 2026/2027</a>
   </nav>
 </header>
@@ -370,12 +379,10 @@ footer{background:var(--encre);color:#C9BCB6;padding:64px 0 36px;font-size:15px}
       <figure>
         <span class="box"><img src="photos/logos/canton-geneve.png" alt="République et canton de Genève" width="85" height="94" loading="lazy"></span>
         <figcaption>République et canton de Genève</figcaption>
-        <span class="todo">Logo officiel en haute définition [À&nbsp;RECEVOIR]</span>
       </figure>
       <figure>
         <span class="box"><img src="photos/logos/chene-bougeries.png" alt="Commune de Chêne-Bougeries" width="188" height="94" loading="lazy"></span>
         <figcaption>Commune de Chêne-Bougeries</figcaption>
-        <span class="todo">Logo officiel en haute définition [À&nbsp;RECEVOIR]</span>
       </figure>
     </div>
   </div>
@@ -465,6 +472,17 @@ footer{background:var(--encre);color:#C9BCB6;padding:64px 0 36px;font-size:15px}
       </article>
     </div>
     <p class="orch-foot"><b>Ouverts à tout jeune instrumentiste à cordes.</b> Giocoso et Giocosino accueillent aussi les musiciens qui ne suivent pas leurs cours à l'Accademia : ils y sont invités gracieusement. Pour les élèves de l'Accademia, l'orchestre est compris dans l'écolage.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-profs">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-profs">Vingt professeurs au service des cordes.</h2>
+      <p class="lead">Violon, alto, violoncelle, contrebasse, formation musicale, piano d'accompagnement et orchestre en classe : une équipe diplômée des conservatoires et des hautes écoles de musique.</p>
+    </div>
+    <div class="prof-row"><img src="photos/profs/alexina-barbe.jpg" alt="Alexina Barbe, professeure de violon" width="600" height="750" loading="lazy"><img src="photos/profs/guillaume-chambaud.jpg" alt="Guillaume Chambaud, professeur de violon" width="600" height="750" loading="lazy"><img src="photos/profs/marion-devaud.jpg" alt="Marion Devaud, professeure de violon" width="600" height="750" loading="lazy"><img src="photos/profs/florestan-darbellay.jpg" alt="Florestan Darbellay, professeur de violoncelle" width="600" height="750" loading="lazy"><img src="photos/profs/mirella-vedeva-ruaux.jpg" alt="Mirella Vedeva-Ruaux, professeure de contrebasse" width="600" height="750" loading="lazy"><img src="photos/profs/harieta-herman.jpg" alt="Harieta Herman, professeure de violon" width="600" height="750" loading="lazy"></div>
+    <a class="more" href="professeurs.html">Rencontrer les professeurs</a>
   </div>
 </section>
 
@@ -599,37 +617,40 @@ footer{background:var(--encre);color:#C9BCB6;padding:64px 0 36px;font-size:15px}
       <h2 id="h-ins">Toutes et tous à vos archets !</h2>
       <p class="lead" style="margin-top:22px">Les inscriptions sont ouvertes toute l'année. Il est admis que l'apprentissage d'un instrument doit débuter dès le plus jeune âge, mais il n'est jamais trop tard pour commencer.</p>
       <ol class="steps">
-        <li><div><b>Remplissez le formulaire</b><span>Quelques informations sur l'élève, l'instrument et le niveau.</span></div></li>
-        <li><div><b>Nous vous recontactons</b><span>Pour choisir le professeur, le lieu et la durée de cours, et organiser une leçon d'essai si besoin.</span></div></li>
+        <li><div><b>Remplissez le formulaire</b><span>Quelques informations sur l'élève, l'instrument et la durée de cours souhaitée.</span></div></li>
+        <li><div><b>Nous vous recontactons</b><span>Pour choisir le professeur et le lieu, et organiser une leçon d'essai si besoin.</span></div></li>
         <li><div><b>Les cours commencent</b><span>Avec l'accès à la formation musicale, aux orchestres et aux auditions.</span></div></li>
       </ol>
     </div>
-    <form id="iform" novalidate data-to="info@accademia-archi.ch" data-subject="Inscription 2026/2027">
-      <div><label for="f-prenom">Prénom de l'élève</label><input id="f-prenom"></div>
-      <div><label for="f-nom">Nom de l'élève</label><input id="f-nom" required></div>
-      <div><label for="f-naiss">Date de naissance</label><input id="f-naiss" placeholder="jj.mm.aaaa"></div>
-      <div><label for="f-instr">Instrument</label>
-        <select id="f-instr"><option>Violon</option><option>Alto</option><option>Violoncelle</option><option>Contrebasse</option><option>Formation musicale uniquement</option><option>Je ne sais pas encore</option></select>
-      </div>
-      <div><label for="f-mail">E-mail</label><input id="f-mail" type="email" autocomplete="email"></div>
-      <div><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel"></div>
-      <div class="full"><label for="f-niv">Niveau</label>
-        <select id="f-niv"><option>Débutant</option><option>Déjà pratiquant</option><option>Orchestre uniquement</option><option>Cursus intensif</option></select>
-      </div>
-      <div class="full"><label for="f-msg">Message (facultatif)</label><textarea id="f-msg"></textarea></div>
-      <label class="consent full"><input type="checkbox" id="f-ok"> <span>J'ai pris connaissance de la <a href="http://www.accademia-archi.ch/project/inscription/">Charte et du Règlement</a> de l'école.</span></label>
-      <button class="btn btn-solid" type="submit">Préparer l'inscription</button>
-      <p class="secure full">Votre messagerie s'ouvre avec l'inscription prête, adressée à info@accademia-archi.ch. Il ne reste qu'à l'envoyer.</p>
-      <p class="sent" role="status" hidden>Votre messagerie devrait s'être ouverte. Sinon, écrivez à <a href="mailto:info@accademia-archi.ch">info@accademia-archi.ch</a> ou appelez le <a href="tel:+41227512676">022 751 26 76</a>.</p>
-    </form>
+    <div class="aside">
+      <h3>Inscription et réinscription 2026/2027</h3>
+      <p>Le formulaire en ligne prend quelques minutes. Avant de le remplir, prenez connaissance des documents de l'école.</p>
+      <ul class="docs">
+<li><a href="docs/charte-2026.pdf" data-doc="charte-2026.pdf"><b>Charte de l'Accademia d'Archi (2026)</b><span>PDF, 88 Ko</span></a></li>
+<li><a href="docs/reglement-eleves.pdf" data-doc="reglement-eleves.pdf"><b>Règlement de l'école</b><span>PDF, 46 Ko</span></a></li>
+<li><a href="docs/duree-des-cours.pdf" data-doc="duree-des-cours.pdf"><b>Durée des cours individuels</b><span>PDF, 34 Ko</span></a></li>
+</ul>
+      <a class="btn btn-solid" href="inscription.html">Remplir le formulaire</a>
+      <p style="margin-top:18px">Une question ? Le secrétariat répond au <a href="tel:+41227512676">022 751 26 76</a>, du lundi au vendredi de 8h à 16h.</p>
+    </div>
   </div>
 </section>
 
 <div class="support">
   <div class="wrap">
-    <p>Avec le soutien de la <strong>République et canton de Genève</strong> et de la <strong>commune de Chêne-Bougeries</strong>.</p>
-    <p>Membre de la <strong>CEGM</strong></p>
-    <p><strong>Label ArtistiQua</strong></p>
+    <div class="sup-group">
+      <div class="logos">
+        <img src="photos/logos/canton-geneve.png" alt="République et canton de Genève" width="85" height="94" class="tall" loading="lazy">
+        <img src="photos/logos/chene-bougeries.png" alt="Commune de Chêne-Bougeries" width="290" height="145" loading="lazy">
+      </div>
+      <p>Avec le soutien de la <strong>République et canton de Genève</strong> et de la <strong>commune de Chêne-Bougeries</strong>.</p>
+    </div>
+    <div class="sup-group">
+      <div class="logos">
+        <img src="photos/logos/artistiqua.png" alt="Label ArtistiQua" width="290" height="290" class="tall" loading="lazy">
+      </div>
+      <p><strong>Label ArtistiQua</strong><br>Membre de la <strong>CEGM</strong></p>
+    </div>
   </div>
 </div>
 
@@ -646,9 +667,10 @@ footer{background:var(--encre);color:#C9BCB6;padding:64px 0 36px;font-size:15px}
       <div>
         <h4>Enseignement</h4>
         <a href="enseignement.html#cordes">Cordes</a>
-        <a href="orchestres.html">Orchestres</a>
         <a href="enseignement.html#formation-musicale">Formation musicale</a>
-        <a href="enseignement.html#cursus-intensif">Cursus intensif et masterclasses</a>
+        <a href="enseignement.html#cursus-intensif">Cursus intensif Archi Dobble</a>
+        <a href="orchestres.html">Orchestres</a>
+        <a href="orchestres.html#en-classe">Orchestre en classe</a>
         <a href="professeurs.html">Professeurs</a>
       </div>
       <div>
@@ -656,17 +678,20 @@ footer{background:var(--encre);color:#C9BCB6;padding:64px 0 36px;font-size:15px}
         <a href="inscription.html">Inscription 2026/2027</a>
         <a href="ecolages.html">Écolages et bourses</a>
         <a href="agenda.html">Concerts et auditions</a>
+        <a href="agenda.html#calendrier">Calendrier scolaire</a>
+        <a href="lieux.html">Lieux de cours</a>
+        <a href="contact.html">Contact</a>
       </div>
       <div>
         <h4>L'école</h4>
         <a href="ecole.html">Présentation</a>
         <a href="equipe.html">Équipe et comité</a>
         <a href="musijeunes.html">Musijeunes</a>
-        <a href="mailto:info@accademia-archi.ch">Contact</a>
+        <a href="photos.html">Photos</a>
       </div>
     </div>
     <div class="legal">
-      <span><a href="http://www.accademia-archi.ch/wp-content/uploads/2025/09/Protection-des-donnees.pdf">Protection des données</a> &nbsp;&nbsp; <a href="http://www.accademia-archi.ch/project/inscription/">Charte de l'Accademia d'Archi</a></span>
+      <span><a href="confidentialite.html">Protection des données et mentions légales</a> &nbsp;&nbsp; <a href="docs/charte-2026.pdf" data-doc="charte-2026.pdf">Charte de l'Accademia d'Archi</a></span>
       <span>Maquette proposée par Léman Studio</span>
     </div>
   </div>
@@ -682,21 +707,6 @@ footer{background:var(--encre);color:#C9BCB6;padding:64px 0 36px;font-size:15px}
   var burger=document.querySelector('.burger'),mnav=document.getElementById('mnav');
   burger.addEventListener('click',function(){var o=mnav.hidden;mnav.hidden=!o;burger.setAttribute('aria-expanded',String(o));});
   mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mnav.hidden=true;burger.setAttribute('aria-expanded','false');});});
-  document.getElementById('iform').addEventListener('submit',function(e){
-    e.preventDefault();
-    var f=this,nom=document.getElementById('f-nom'),ok=document.getElementById('f-ok');
-    nom.style.borderColor=nom.value.trim()?'':'#B3261E';
-    ok.parentNode.style.color=ok.checked?'':'#B3261E';
-    if(!nom.value.trim()){nom.focus();return;}
-    if(!ok.checked){ok.focus();return;}
-    var lines=[];
-    f.querySelectorAll('input:not([type=checkbox]),select,textarea').forEach(function(el){
-      if(el.value.trim())lines.push(f.querySelector('label[for="'+el.id+'"]').textContent.trim()+' : '+el.value.trim());
-    });
-    lines.push('Charte et règlement lus : oui');
-    location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(f.dataset.subject)+'&body='+encodeURIComponent(lines.join('\n'));
-    f.querySelector('.sent').hidden=false;
-  });
 })();
 </script>
 </body>
