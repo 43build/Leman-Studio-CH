@@ -95,8 +95,8 @@
       function openMail() { hideAll(); location.href = mailto; if (byMail) byMail.hidden = false; }
       var endpoint = f.getAttribute('data-endpoint');
       if (!endpoint) { openMail(); return; }
-      /* Envoi par le service du site. S'il n'est pas encore configuré (réponse 503),
-         on revient à la messagerie de la personne pour ne perdre aucune demande. */
+      /* Envoi par le service du site. Le message « votre messagerie s'est ouverte » n'apparaît
+         qu'en cas d'échec (service absent, non configuré ou en panne), pour ne perdre aucune demande. */
       var hp = f.querySelector('[name=website]');
       var btn = f.querySelector('[type=submit]'); btn.disabled = true; hideAll();
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -108,7 +108,9 @@
           f.reset();
         })
         .catch(function () {
-          if (fail) { fail.hidden = false; var a = fail.querySelector('[data-mailto]'); if (a) a.href = mailto; }
+          /* Échec de l'envoi : on ne perd pas la demande, la messagerie s'ouvre avec le message prêt */
+          if (f.querySelector('.msg-mail')) { openMail(); }
+          else if (fail) { fail.hidden = false; }
         })
         .then(function () { btn.disabled = false; });
     });
