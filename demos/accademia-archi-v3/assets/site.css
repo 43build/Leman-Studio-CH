@@ -509,6 +509,13 @@ section:not(.cream) .dl-cta{background:var(--creme)}
 .mainnav .submenu a{display:block;padding:10px 20px;font-size:15px;white-space:nowrap}
 .mainnav .submenu a:hover{background:var(--creme)}
 @media (max-width:1180px){.mainnav .has-sub{display:none}}
+/* La flèche occupe environ 14 px à droite de « Agenda » : on lui réserve cet espace pour qu'elle ne colle pas à l'entrée suivante.
+   L'en-tête n'a que 7,75 px de libre à partir de 1181 px de large ; au-delà, le nom de l'école passerait sur deux lignes.
+   Les 14 px sont donc repris sur les 7 écarts entre les entrées (28 -> 26 px) : la largeur du menu ne change pas. */
+@media (min-width:1181px){
+  .mainnav{gap:26px}
+  .mainnav .has-sub{margin-right:14px}
+}
 /* Menu mobile : sous-entrée en retrait */
 .mnav a.sub{padding-left:20px;font-weight:400;color:var(--texte)}
 
